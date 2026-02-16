@@ -1,17 +1,38 @@
 
+
+:root {
+    --background-color: #f0f0f0;
+    --container-background: white;
+    --text-color: #333;
+    --button-background: #008CBA;
+    --button-hover: #005f7a;
+    --number-background: #4CAF50;
+}
+
+.dark-mode {
+    --background-color: #121212;
+    --container-background: #1e1e1e;
+    --text-color: #f0f0f0;
+    --button-background: #005f7a;
+    --button-hover: #008CBA;
+    --number-background: #388E3C;
+}
+
 body {
     font-family: sans-serif;
-    background-color: #f0f0f0;
+    background-color: var(--background-color);
+    color: var(--text-color);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
     text-align: center;
-    background-color: white;
+    background-color: var(--container-background);
     padding: 2rem;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
@@ -19,7 +40,7 @@ body {
 
 h1 {
     margin-bottom: 2rem;
-    color: #333;
+    color: var(--text-color);
 }
 
 .lotto-numbers {
@@ -33,7 +54,7 @@ h1 {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background-color: #4CAF50;
+    background-color: var(--number-background);
     color: white;
     font-size: 1.5rem;
     font-weight: bold;
@@ -43,7 +64,7 @@ h1 {
 }
 
 #generate-btn {
-    background-color: #008CBA;
+    background-color: var(--button-background);
     color: white;
     border: none;
     padding: 1rem 2rem;
@@ -54,5 +75,23 @@ h1 {
 }
 
 #generate-btn:hover {
-    background-color: #005f7a;
+    background-color: var(--button-hover);
+}
+
+#theme-toggle-btn {
+    background-color: var(--button-background);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+#theme-toggle-btn:hover {
+    background-color: var(--button-hover);
 }
